@@ -1,4 +1,4 @@
-import type {CliArgsObj} from "../types/cli-args.js";
+import type {CliArgsObj, CliOptions} from "../types/cli-args.js";
 
 export function getCliArgs(): string[] {
   return process.argv.slice(2)
@@ -15,7 +15,9 @@ export function parseCliArgs(args: string[]): CliArgsObj {
     throw new Error('Invalid command given')
   }
 
-  let options: CliArgsObj['options'] = {}
+  let options: CliOptions = {
+    json: false
+  }
   const urls: string[] = []
 
   for(let i = 0; i < rest.length; i++) {
@@ -40,6 +42,8 @@ export function parseCliArgs(args: string[]): CliArgsObj {
       options.timeout = optionValue
 
       i++
+    } else if (arg === '--json') {
+      options.json = true
     } else {
       urls.push(arg)
     }

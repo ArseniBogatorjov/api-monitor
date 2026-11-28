@@ -11,11 +11,10 @@ async function main(): Promise<void> {
 
     switch(parsedArgs.command) {
       case 'check': {
-        await checkCommand(urls, parsedArgs.options.timeout)
+        await checkCommand(urls, parsedArgs.options)
         break
       }
       case 'help': {
-        // TODO: make normal help list
         helpCommand()
         break
       }
@@ -26,7 +25,7 @@ async function main(): Promise<void> {
     } else {
       console.error(String(error))
     }
-    process.exit(1)
+    process.exitCode = 1
   }
 
 }

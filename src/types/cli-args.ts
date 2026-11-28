@@ -1,8 +1,11 @@
 export interface CliArgsObj {
   command: "check" | "help",
   urls: string[],
-  options: {
-    timeout?: number
-  }
+  options: CliOptions
 }
 
+
+export interface CliOptions {
+  timeout?: number
+  json: boolean
+}
