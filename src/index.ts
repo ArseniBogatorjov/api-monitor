@@ -11,7 +11,10 @@ async function main(): Promise<void> {
 
     switch(parsedArgs.command) {
       case 'check': {
-        await checkCommand(urls, parsedArgs.options)
+        const isSuccess = await checkCommand(urls, parsedArgs.options)
+        if(!isSuccess) {
+          process.exitCode = 1
+        }
         break
       }
       case 'help': {

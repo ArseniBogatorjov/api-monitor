@@ -42,6 +42,7 @@ async function checkApi(url: string, timeout: number | undefined): Promise<Check
   } catch (error) {
     const endTime = performance.now();
     const responseTime = Math.floor(endTime - startTime);
+
     if(error instanceof Error && (error.name === 'TimeoutError' || error.name === 'TypeError')) {
       return {
         url,

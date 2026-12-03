@@ -7,5 +7,6 @@ export interface CliArgsObj {
 
 export interface CliOptions {
   timeout?: number
+  interval?: number
   json: boolean
 }

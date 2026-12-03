@@ -9,8 +9,9 @@ export function helpCommand(): void {
     help     Display help information
     
   OPTIONS:
-    --timeout <ms>    Request timeout in milliseconds (default: 5000)
-    --json            JSON response format
+    --timeout  <ms>       Request timeout in milliseconds (default: 5000)
+    --json                JSON response format
+    --interval <seconds>  Repeat API checks at the specified interval in seconds
     
   EXAMPLES:
     api-monitor check https://example.com 

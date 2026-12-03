@@ -1,15 +1,18 @@
 import {checkMultipleApis} from "../../services/api-checker.js";
 import type {CliOptions} from "../../types/cli-args.js";
 
-export async function checkCommand(urls: string[], options: CliOptions): Promise<void> {
+export async function checkCommand(urls: string[], options: CliOptions): Promise<boolean> {
   if(urls.length === 0) {
     throw new Error('At least one url is required')
   }
+
   const responses = await checkMultipleApis(urls, options.timeout)
+
+  const isAllSuccess = responses.every(response => response.status  === "ONLINE")
 
   if(options.json) {
     console.log(JSON.stringify(responses, null, 2))
-    return
+    return isAllSuccess
   }
 
   for (const response of responses) {
@@ -30,4 +33,6 @@ export async function checkCommand(urls: string[], options: CliOptions): Promise
 
     console.log();
   }
+
+  return isAllSuccess;
 }
