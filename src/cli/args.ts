@@ -32,7 +32,7 @@ export function parseCliArgs(args: string[]): CliArgsObj {
   }
 
   const urls: string[] = []
-
+  
   for(let i = 0; i < rest.length; i++) {
     const arg = rest[i]
 
