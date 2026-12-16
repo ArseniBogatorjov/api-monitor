@@ -32,6 +32,7 @@ export function parseCliArgs(args: string[]): CliArgsObj {
   }
 
   const urls: string[] = []
+  const usedOptions = new Set<string>()
   
   for(let i = 0; i < rest.length; i++) {
     const arg = rest[i]
@@ -41,6 +42,11 @@ export function parseCliArgs(args: string[]): CliArgsObj {
     }
 
     if(arg === '--timeout' || arg === '--interval') {
+
+      if (usedOptions.has(arg)) {
+        throw new Error(`Option ${arg} was already provided`)
+      }
+      usedOptions.add(arg)
 
       const rawValue = rest[i + 1]
 
@@ -55,15 +61,26 @@ export function parseCliArgs(args: string[]): CliArgsObj {
 
       i++
     } else if (arg === '--json') {
+
+      if (usedOptions.has(arg)) {
+        throw new Error(`Option ${arg} was already provided`)
+      }
+      usedOptions.add(arg)
+
       options.json = true
+
+    } else if (arg.startsWith('-')) {
+      throw new Error('Unknown option')
     } else {
       urls.push(arg)
     }
   }
 
+  const uniqueUrls = [...new Set(urls)]
+
   return {
     command,
-    urls,
+    urls: uniqueUrls,
     options
   }
 }
