@@ -51,7 +51,7 @@ export function parseCliArgs(args: string[]): CliArgsObj {
       const rawValue = rest[i + 1]
 
       if(rawValue === undefined) {
-        throw new Error('No value passed for option')
+        throw new Error(`No value passed for option ${arg}`)
       }
 
       const parsedValue = checkOptionValue(rawValue)
